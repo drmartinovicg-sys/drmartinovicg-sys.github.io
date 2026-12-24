@@ -744,6 +744,16 @@ p{margin:0 0 15px;max-width:66ch}
 .pubs li a:hover{text-decoration:underline}
 
 :focus-visible{outline:2px solid var(--acero);outline-offset:3px}
+
+/* ---------- instagram: últimas publicaciones (se actualiza sola) ---------- */
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.ig-grid[hidden]{display:none}
+.ig-item a{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;border-radius:3px;background:var(--radiografia)}
+.ig-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease,opacity .2s ease}
+.ig-item a:hover img,.ig-item a:focus-visible img{transform:scale(1.04);opacity:.92}
+.ig-tipo{position:absolute;top:8px;right:8px;width:22px;height:22px;fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.ig-pie{margin-top:18px}
+@media(max-width:760px){.ig-grid{grid-template-columns:repeat(2,1fr);gap:8px}}
 </style>
 <!-- Google tag (gtag.js) - Google Ads -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18343247822"></script>
@@ -1521,6 +1531,22 @@ p{margin:0 0 15px;max-width:66ch}
 </section>
 
 
+<!-- ============ INSTAGRAM ============ -->
+<section class="seccion" id="instagram">
+  <div class="envoltura riel">
+    <span class="marca">Instagram</span>
+    <h2>Casos y planificación en Instagram</h2>
+    <p class="gris">
+      Lo más reciente de mi cuenta: cómo planificamos cada cirugía, la tecnología
+      que usamos y respuestas a las dudas más comunes.
+    </p>
+    <ul class="ig-grid" id="igGrid" hidden aria-label="Últimas publicaciones de Instagram"></ul>
+    <div class="acciones ig-pie">
+      <a class="btn btn-a" href="https://www.instagram.com/gmmaxilofacial/" target="_blank" rel="noopener">Ver más en @gmmaxilofacial</a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ LEMA ============ -->
 <section class="lema">
   <div class="lema-brillo" aria-hidden="true"></div>
@@ -2013,6 +2039,33 @@ function mostrarEstado(tipo, texto) {
 })();
 </script>
 
+<!-- Instagram: últimas publicaciones. El feed lo genera Behold (se actualiza una vez al día). -->
+<script>
+(function(){
+  var FEED = '';            /* URL del feed JSON de Behold, p. ej. https://feeds.behold.so/XXXX */
+  var MAX = 6;
+  var grid = document.getElementById('igGrid');
+  if(!grid || !FEED) return;
+  var iconos = {
+    VIDEO:'<svg class="ig-tipo" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+    CAROUSEL_ALBUM:'<svg class="ig-tipo" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h11a3 3 0 0 1 3 3v11h-2V6a1 1 0 0 0-1-1H7z"/><rect x="3" y="7" width="14" height="14" rx="2"/></svg>'
+  };
+  function texto(t){var d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
+  fetch(FEED).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+    var posts = (d && d.posts || []).slice(0, MAX);
+    var html = '';
+    posts.forEach(function(p){
+      var img = (p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl) || p.thumbnailUrl || p.mediaUrl;
+      if(!img || !/^https:\/\/(www\.)?instagram\.com\//.test(p.permalink||'')) return;
+      var alt = (p.altText || p.prunedCaption || p.caption || 'Publicación de Instagram').split('\n')[0].slice(0,140);
+      html += '<li class="ig-item"><a href="'+texto(p.permalink)+'" target="_blank" rel="noopener">'
+           +  '<img src="'+texto(img)+'" alt="'+texto(alt)+'" loading="lazy" decoding="async">'
+           +  (iconos[p.mediaType]||'')+'</a></li>';
+    });
+    if(html){ grid.innerHTML = html; grid.hidden = false; }
+  }).catch(function(){ /* si el feed falla, queda solo el botón a Instagram */ });
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "50783b64cd6d4f2594884870f91e3714"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
