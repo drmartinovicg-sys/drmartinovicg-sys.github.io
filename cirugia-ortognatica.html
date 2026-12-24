@@ -352,6 +352,10 @@ p{margin:0 0 15px;max-width:66ch}
   .canal{justify-content:center;width:100%}
 }
 
+/* fotos en pabellón */
+@media(max-width:700px){.pabellon-video{margin:22px 0 0;max-width:560px}
+.pabellon-video video{width:100%;aspect-ratio:436/366;border-radius:12px;display:block;background:#111}
+.pabellon-video figcaption{font-size:.86rem;line-height:1.4;margin-top:8px;color:var(--gris,#5b6573)}
 /* botón flotante de WhatsApp */
 .wa-flota{
   position:fixed;right:18px;bottom:18px;z-index:80;
@@ -640,6 +644,22 @@ p{margin:0 0 15px;max-width:66ch}
         marcan los segmentos óseos que se reposicionan en la cirugía. El plan se
         define aquí, antes de pabellón. Los resultados varían según el caso.
       </p>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ EN PABELLÓN ============ -->
+<section class="seccion" id="pabellon">
+  <div class="envoltura riel">
+    <span class="marca">En pabellón</span>
+    <h2>Del plan virtual al pabellón</h2>
+    <p class="gris">
+      Lo que se planificó en el computador se ejecuta en pabellón, con equipo
+      quirúrgico y anestesiólogo, y al terminar se comprueba la mordida.
+    </p>
+    <figure class="pabellon-video">
+      <video src="vid/mordida-ortognatica.mp4" poster="img/mordida-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Control de la mordida en pabellón"></video>
+      <figcaption>Control de la mordida en su nueva posición, al final de la cirugía.</figcaption>
     </figure>
   </div>
 </section>
